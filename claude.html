@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChezBaba</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER PRINCIPAL -->
+    <header class="header">
+        <div class="header-top">
+            <!-- LOGO -->
+            <a href="#" class="logo">ChezBaba</a>
+
+            <!-- BARRE DE RECHERCHE -->
+            <div class="search-container">
+                <input type="text" class="search-bar" placeholder="Rechercher des articles uniques...">
+                <button class="search-btn" onclick="searchProducts()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <!-- NAVIGATION DROITE -->
+            <nav class="nav-right">
+                <a href="#" class="nav-link">
+                    <i class="fas fa-heart nav-icon"></i>
+                    <span>Favoris</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-user nav-icon"></i>
+                    <span>Connexion</span>
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-shopping-cart nav-icon"></i>
+                    <span>Panier</span>
+                    <span class="cart-badge">3</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- NAVIGATION CATEGORIES -->
+        <div class="header-nav">
+            <nav class="nav-categories">
+                <a href="#" class="category-link">Bijoux & Accessoires</a>
+                <a href="#" class="category-link">Vêtements & Chaussures</a>
+                <a href="#" class="category-link">Maison & Jardin</a>
+                <a href="#" class="category-link">Art & Collections</a>
+                <a href="#" class="category-link">Fournitures créatives</a>
+                <a href="#" class="category-link">Vintage</a>
+                <a href="#" class="category-link">Cadeaux</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="homePage">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide active" data-bg="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80">
+                <div class="hero-content">
+                    <h1 class="hero-title">Découvrez des créations uniques</h1>
+                    <p class="hero-subtitle">Plus de 100 000 créateurs indépendants vous proposent leurs plus belles œuvres</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="exploreProducts()">
+                            <i class="fas fa-search"></i>
+                            Explorer maintenant
+                        </button>
+                        <button class="btn-secondary" onclick="learnMore()">
+                            <i class="fas fa-info-circle"></i>
+                            En savoir plus
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="hero-slide" data-bg="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80">
+                <div class="hero-content">
+                    <h1 class="hero-title">Artisanat fait main</h1>
+                    <p class="hero-subtitle">Bijoux, décoration, vêtements... Chaque pièce raconte une histoire</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="showHandmadeItems()">
+                            <i class="fas fa-gem"></i>
+                            Voir les créations
+                        </button>
+                        <button class="btn-secondary" onclick="becomeCreator()">
+                            <i class="fas fa-user-plus"></i>
+                            Devenir créateur
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="hero-slide" data-bg="https://images.unsplash.com/photo-1607083206968-13611e3d76db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2315&q=80">
+                <div class="hero-content">
+                    <h1 class="hero-title">Cadeaux personnalisés</h1>
+                    <p class="hero-subtitle">Trouvez le cadeau parfait, unique et sur mesure pour vos proches</p>
+                    <div class="hero-buttons">
+                        <button class="btn-primary" onclick="findGifts()">
+                            <i class="fas fa-gift"></i>
+                            Trouver un cadeau
+                        </button>
+                        <button class="btn-secondary" onclick="customizeGift()">
+                            <i class="fas fa-palette"></i>
+                            Personnaliser
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation du slider -->
+        <div class="hero-nav">
+            <button class="hero-prev" onclick="previousSlide()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="hero-next" onclick="nextSlide()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Indicateurs -->
+        <div class="hero-indicators">
+            <span class="indicator active" onclick="goToSlide(0)"></span>
+            <span class="indicator" onclick="goToSlide(1)"></span>
+            <span class="indicator" onclick="goToSlide(2)"></span>
+        </div>
+
+        <!-- Overlay décoratif -->
+        <div class="hero-overlay"></div>
+    </section>
+    <!-- SECTION PRODUITS POPULAIRES -->
+<section class="products-section">
+    <div class="container">
+        <!-- En-tête de section -->
+        <div class="section-header">
+            <h2 class="section-title">Produits Populaires</h2>
+            <p class="section-subtitle">Découvrez les créations les plus appréciées par notre communauté</p>
+            
+            <!-- Filtres rapides -->
+            <div class="quick-filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th"></i>
+                    Tous
+                </button>
+                <button class="filter-btn" data-filter="bijoux">
+                    <i class="fas fa-gem"></i>
+                    Bijoux
+                </button>
+                <button class="filter-btn" data-filter="deco">
+                    <i class="fas fa-home"></i>
+                    Décoration
+                </button>
+                <button class="filter-btn" data-filter="mode">
+                    <i class="fas fa-tshirt"></i>
+                    Mode
+                </button>
+                <button class="filter-btn" data-filter="art">
+                    <i class="fas fa-palette"></i>
+                    Art
+                </button>
+            </div>
+        </div>
+
+        <!-- Grille de produits -->
+        <div class="products-grid">
+            <!-- Produit 1 -->
+            <div class="product-card" data-category="bijoux">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&w=400&q=80" alt="Collier artisanal">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view" onclick="showProductPage(1)">
+                            <i class="fas fa-eye"></i>
+                            Aperçu rapide
+                        </button>
+                    </div>
+                    <button class="btn-favorite" onclick="toggleFavorite(1)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <span class="product-badge new">Nouveau</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title" onclick="showProductPage(1)" style="cursor: pointer;">Collier Bohème Doré</h3>
+                    <p class="product-artist">Par <span>Marie Artisan</span></p>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(24)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">35,99 €</span>
+                        <span class="old-price">42,99 €</span>
+                    </div>
+                    <button class="btn-add-cart" onclick="addProductToCart(1)">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="product-card" data-category="deco">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&w=400&q=80" alt="Vase céramique">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view" onclick="showProductPage(2)">
+                            <i class="fas fa-eye"></i>
+                            Aperçu rapide
+                        </button>
+                    </div>
+                    <button class="btn-favorite" onclick="toggleFavorite(2)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <span class="product-badge bestseller">Best seller</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title" onclick="showProductPage(2)" style="cursor: pointer;">Vase en Céramique Artisanale</h3>
+                    <p class="product-artist">Par <span>Atelier Terre</span></p>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(156)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">67,50 €</span>
+                    </div>
+                    <button class="btn-add-cart" onclick="addProductToCart(2)">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="product-card" data-category="mode">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?ixlib=rb-4.0.3&w=400&q=80" alt="Sac cuir">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view" onclick="showProductPage(3)">
+                            <i class="fas fa-eye"></i>
+                            Aperçu rapide
+                        </button>
+                    </div>
+                    <button class="btn-favorite" onclick="toggleFavorite(3)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title" onclick="showProductPage(3)" style="cursor: pointer;">Sac à Main Cuir Vintage</h3>
+                    <p class="product-artist">Par <span>Cuir & Style</span></p>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">(89)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">125,00 €</span>
+                    </div>
+                    <button class="btn-add-cart" onclick="addProductToCart(3)">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 4 -->
+            <div class="product-card" data-category="art">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?ixlib=rb-4.0.3&w=400&q=80" alt="Tableau abstrait">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view" onclick="showProductPage(4)">
+                            <i class="fas fa-eye"></i>
+                            Aperçu rapide
+                        </button>
+                    </div>
+                    <button class="btn-favorite" onclick="toggleFavorite(4)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <span class="product-badge limited">Édition limitée</span>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title" onclick="showProductPage(4)" style="cursor: pointer;">Tableau Abstrait "Océan"</h3>
+                    <p class="product-artist">Par <span>Julie Peint</span></p>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-count">(12)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">89,99 €</span>
+                    </div>
+                    <button class="btn-add-cart" onclick="addProductToCart(4)">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 5 -->
+            <div class="product-card" data-category="bijoux">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=400&q=80" alt="Bracelet argent">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view" onclick="showProductPage(5)">
+                            <i class="fas fa-eye"></i>
+                            Aperçu rapide
+                        </button>
+                    </div>
+                    <button class="btn-favorite" onclick="toggleFavorite(5)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title" onclick="showProductPage(5)" style="cursor: pointer;">Bracelet Argent Gravé</h3>
+                    <p class="product-artist">Par <span>Argent & Cie</span></p>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="rating-count">(67)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">54,99 €</span>
+                        <span class="old-price">64,99 €</span>
+                    </div>
+                    <button class="btn-add-cart" onclick="addProductToCart(5)">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 6 -->
+            <div class="product-card" data-category="deco">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&w=400&q=80" alt="Coussin brodé">
+                    <div class="product-overlay">
+                        <button class="btn-quick-view" onclick="showProductPage(6)">
+                            <i class="fas fa-eye"></i>
+                            Aperçu rapide
+                        </button>
+                    </div>
+                    <button class="btn-favorite" onclick="toggleFavorite(6)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title" onclick="showProductPage(6)" style="cursor: pointer;">Coussin Brodé Main</h3>
+                    <p class="product-artist">Par <span>Broderie d'Art</span></p>
+                    <div class="product-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="rating-count">(33)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">28,50 €</span>
+                    </div>
+                    <button class="btn-add-cart" onclick="addProductToCart(6)">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ajouter au panier
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bouton voir plus -->
+        <div class="load-more-container">
+            <button class="btn-load-more" onclick="loadMoreProducts()">
+                <i class="fas fa-plus"></i>
+                Voir plus de produits
+            </button>
+        </div>
+    </div>
+</section>
+<!-- PAGE PRODUIT DÉTAILLÉE -->
+<main class="product-page" style="display: none;" id="productPage">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb">
+            <a href="#" onclick="showHomePage()">
+                <i class="fas fa-home"></i>
+                Accueil
+            </a>
+            <span class="breadcrumb-separator">></span>
+            <a href="#" onclick="showCategory('bijoux')">Bijoux & Accessoires</a>
+            <span class="breadcrumb-separator">></span>
+            <span class="breadcrumb-current">Collier Bohème Doré</span>
+        </nav>
+
+        <!-- Contenu principal produit -->
+        <div class="product-detail">
+            <!-- Galerie d'images -->
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&w=800&q=80" 
+                         alt="Collier Bohème Doré" 
+                         id="mainProductImage">
+                    <button class="zoom-btn" onclick="openImageZoom()">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <div class="product-badges">
+                        <span class="badge new">Nouveau</span>
+                        <span class="badge eco">Éco-responsable</span>
+                    </div>
+                </div>
+                
+                <div class="thumbnail-gallery">
+                    <div class="thumbnail active" onclick="changeMainImage(0)">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&w=150&q=80" alt="Vue 1">
+                    </div>
+                    <div class="thumbnail" onclick="changeMainImage(1)">
+                        <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&w=150&q=80" alt="Vue 2">
+                    </div>
+                    <div class="thumbnail" onclick="changeMainImage(2)">
+                        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&w=150&q=80" alt="Vue 3">
+                    </div>
+                    <div class="thumbnail" onclick="changeMainImage(3)">
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?ixlib=rb-4.0.3&w=150&q=80" alt="Vue détail">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations produit -->
+            <div class="product-info-detail">
+                <div class="product-header">
+                    <h1 class="product-title-detail">Collier Bohème Doré</h1>
+                    <button class="btn-favorite-detail" onclick="toggleFavoriteDetail()">
+                        <i class="far fa-heart"></i>
+                    </button>
+                </div>
+
+                <div class="product-meta">
+                    <p class="product-artist-detail">
+                        Par <a href="#" class="artist-link">Marie Artisan</a>
+                        <span class="artist-verified">
+                            <i class="fas fa-check-circle"></i>
+                            Créateur vérifié
+                        </span>
+                    </p>
+                    
+                    <div class="product-rating-detail">
+                        <div class="stars-large">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="rating-text">4.9 (24 avis)</span>
+                        <a href="#reviews" class="reviews-link">Voir les avis</a>
+                    </div>
+                </div>
+
+                <!-- Prix et promotion -->
+                <div class="price-section">
+                    <div class="price-main">
+                        <span class="current-price-detail">35,99 €</span>
+                        <span class="old-price-detail">42,99 €</span>
+                        <span class="discount-badge">-16%</span>
+                    </div>
+                    <p class="price-note">
+                        <i class="fas fa-truck"></i>
+                        Livraison gratuite dès 50€ d'achat
+                    </p>
+                </div>
+
+                <!-- Variations du produit -->
+                <div class="product-variations">
+                    <div class="variation-group">
+                        <label class="variation-label">Longueur</label>
+                        <div class="variation-options">
+                            <button class="variation-btn active" data-variation="40cm">40 cm</button>
+                            <button class="variation-btn" data-variation="45cm">45 cm (+5€)</button>
+                            <button class="variation-btn" data-variation="50cm">50 cm (+8€)</button>
+                        </div>
+                    </div>
+
+                    <div class="variation-group">
+                        <label class="variation-label">Finition</label>
+                        <div class="variation-options">
+                            <button class="variation-btn active" data-variation="dore">Doré</button>
+                            <button class="variation-btn" data-variation="argente">Argenté</button>
+                            <button class="variation-btn" data-variation="rose">Or rose (+3€)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quantité et ajout panier -->
+                <div class="purchase-section">
+                    <div class="quantity-selector">
+                        <label for="quantity">Quantité</label>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="changeQuantity(-1)">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button class="qty-btn" onclick="changeQuantity(1)">+</button>
+                        </div>
+                        <span class="stock-info">
+                            <i class="fas fa-check-circle"></i>
+                            7 en stock
+                        </span>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-add-to-cart-detail" onclick="addToCartDetail()">
+                            <i class="fas fa-shopping-cart"></i>
+                            Ajouter au panier
+                        </button>
+                        <button class="btn-buy-now" onclick="buyNowDetail()">
+                            <i class="fas fa-bolt"></i>
+                            Acheter maintenant
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Informations supplémentaires -->
+                <div class="product-features">
+                    <div class="feature-item">
+                        <i class="fas fa-medal"></i>
+                        <div>
+                            <strong>Fait main</strong>
+                            <p>Création artisanale unique</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-leaf"></i>
+                        <div>
+                            <strong>Matériaux durables</strong>
+                            <p>Laiton doré à l'or fin 14k</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-undo"></i>
+                        <div>
+                            <strong>Retour gratuit</strong>
+                            <p>30 jours pour changer d'avis</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-shipping-fast"></i>
+                        <div>
+                            <strong>Livraison rapide</strong>
+                            <p>Expédié sous 24h</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sections détaillées -->
+        <div class="product-details-tabs">
+            <div class="tabs-navigation">
+                <button class="tab-btn active" data-tab="description">Description</button>
+                <button class="tab-btn" data-tab="specifications">Caractéristiques</button>
+                <button class="tab-btn" data-tab="shipping">Livraison</button>
+                <button class="tab-btn" data-tab="reviews">Avis (24)</button>
+            </div>
+
+            <div class="tabs-content">
+                <!-- Onglet Description -->
+                <div class="tab-panel active" id="description">
+                    <div class="description-content">
+                        <h3>À propos de cette création</h3>
+                        <p>Ce magnifique collier bohème capture l'essence de la liberté et de l'élégance naturelle. Chaque pièce est soigneusement travaillée à la main dans notre atelier parisien, alliant savoir-faire traditionnel et design contemporain.</p>
+                        
+                        <p>Les motifs géométriques s'inspirent des cultures nomades, tandis que la dorure à l'or fin 14 carats garantit une brillance durable. Ce bijou accompagnera parfaitement vos tenues décontractées comme vos looks plus sophistiqués.</p>
+                        
+                        <h4>L'histoire derrière la création</h4>
+                        <p>Marie Artisan, créatrice de cette pièce unique, puise son inspiration lors de ses voyages à travers l'Asie et l'Afrique du Nord. Chaque collier raconte une histoire et porte en lui l'âme de ces rencontres culturelles extraordinaires.</p>
+
+                        <div class="care-instructions">
+                            <h4>Conseils d'entretien</h4>
+                            <ul>
+                                <li>Nettoyer avec un chiffon doux et sec</li>
+                                <li>Éviter le contact avec l'eau et les parfums</li>
+                                <li>Conserver dans sa pochette en tissu fournie</li>
+                                <li>Repolir si nécessaire avec une chamoisine</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Spécifications -->
+                <div class="tab-panel" id="specifications">
+                    <div class="specs-grid">
+                        <div class="spec-item">
+                            <strong>Matériau principal</strong>
+                            <span>Laiton doré or fin 14k</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Longueur</strong>
+                            <span>40 cm (réglable)</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Poids</strong>
+                            <span>12 grammes</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Fermoir</strong>
+                            <span>Mousqueton doré</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Style</strong>
+                            <span>Bohème, Ethnique</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Origine</strong>
+                            <span>Fabriqué en France</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Emballage</strong>
+                            <span>Pochette en tissu + boîte cadeau</span>
+                        </div>
+                        <div class="spec-item">
+                            <strong>Référence</strong>
+                            <span>COL-BOH-001</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Livraison -->
+                <div class="tab-panel" id="shipping">
+                    <div class="shipping-info">
+                        <div class="shipping-option">
+                            <div class="shipping-header">
+                                <i class="fas fa-truck"></i>
+                                <div>
+                                    <h4>Livraison Standard (Gratuite)</h4>
+                                    <p>5-7 jours ouvrés • À partir de 50€ d'achat</p>
+                                </div>
+                                <span class="shipping-price">Gratuit</span>
+                            </div>
+                        </div>
+                        
+                        <div class="shipping-option">
+                            <div class="shipping-header">
+                                <i class="fas fa-shipping-fast"></i>
+                                <div>
+                                    <h4>Livraison Express</h4>
+                                    <p>2-3 jours ouvrés • Suivi inclus</p>
+                                </div>
+                                <span class="shipping-price">5,90 €</span>
+                            </div>
+                        </div>
+
+                        <div class="shipping-option">
+                            <div class="shipping-header">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4>Livraison 24h</h4>
+                                    <p>Avant 13h • Grandes villes uniquement</p>
+                                </div>
+                                <span class="shipping-price">12,90 €</span>
+                            </div>
+                        </div>
+
+                        <div class="return-policy">
+                            <h4>Politique de retour</h4>
+                            <p>Vous disposez de <strong>30 jours</strong> pour retourner votre article s'il ne vous convient pas. Les frais de retour sont gratuits pour la France métropolitaine.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Avis -->
+                <div class="tab-panel" id="reviews">
+                    <div class="reviews-summary">
+                        <div class="overall-rating">
+                            <div class="rating-score">4.9</div>
+                            <div class="rating-details">
+                                <div class="stars-large">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <p>Basé sur 24 avis</p>
+                            </div>
+                        </div>
+                        
+                        <div class="rating-breakdown">
+                            <div class="rating-bar">
+                                <span>5 étoiles</span>
+                                <div class="bar"><div class="fill" style="width: 83%"></div></div>
+                                <span>20</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>4 étoiles</span>
+                                <div class="bar"><div class="fill" style="width: 12%"></div></div>
+                                <span>3</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>3 étoiles</span>
+                                <div class="bar"><div class="fill" style="width: 4%"></div></div>
+                                <span>1</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>2 étoiles</span>
+                                <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                                <span>0</span>
+                            </div>
+                            <div class="rating-bar">
+                                <span>1 étoile</span>
+                                <div class="bar"><div class="fill" style="width: 0%"></div></div>
+                                <span>0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reviews-list">
+                        <!-- Avis 1 -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b5b2f924?ixlib=rb-4.0.3&w=50&q=80" alt="Sophie" class="reviewer-avatar">
+                                    <div>
+                                        <strong>Sophie M.</strong>
+                                        <div class="review-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="review-date">Il y a 3 jours</span>
+                            </div>
+                            <p class="review-text">Collier absolument magnifique ! La qualité est au rendez-vous et il se porte avec tout. L'emballage était soigné, parfait pour un cadeau. Je recommande vivement !</p>
+                            <div class="review-helpful">
+                                <button onclick="helpfulReview(1)">
+                                    <i class="far fa-thumbs-up"></i>
+                                    Utile (5)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Avis 2 -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&w=50&q=80" alt="Thomas" class="reviewer-avatar">
+                                    <div>
+                                        <strong>Thomas L.</strong>
+                                        <div class="review-stars">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="review-date">Il y a 1 semaine</span>
+                            </div>
+                            <p class="review-text">Acheté pour ma compagne, elle est ravie ! Livraison rapide et produit conforme à la description. Très belle finition artisanale.</p>
+                            <div class="review-helpful">
+                                <button onclick="helpfulReview(2)">
+                                    <i class="far fa-thumbs-up"></i>
+                                    Utile (3)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="load-more-reviews">Voir plus d'avis</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produits similaires -->
+        <section class="related-products">
+            <h2 class="section-title-small">Produits similaires</h2>
+            <div class="related-grid">
+                <!-- Les mêmes cards que dans la section produits -->
+                <div class="product-card-small">
+                    <div class="product-image-small">
+                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&w=250&q=80" alt="Bracelet">
+                    </div>
+                    <h4>Bracelet Argent Gravé</h4>
+                    <p class="price-small">54,99 €</p>
+                </div>
+
+                <div class="product-card-small">
+                    <div class="product-image-small">
+                        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?ixlib=rb-4.0.3&w=250&q=80" alt="Boucles d'oreilles">
+                    </div>
+                    <h4>Boucles d'Oreilles Dorées</h4>
+                    <p class="price-small">29,99 €</p>
+                </div>
+
+                <div class="product-card-small">
+                    <div class="product-image-small">
+                        <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?ixlib=rb-4.0.3&w=250&q=80" alt="Collier perles">
+                    </div>
+                    <h4>Collier Perles Naturelles</h4>
+                    <p class="price-small">42,50 €</p>
+                </div>
+
+                <div class="product-card-small">
+                    <div class="product-image-small">
+                        <img src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?ixlib=rb-4.0.3&w=250&q=80" alt="Bague">
+                    </div>
+                    <h4>Bague Vintage Dorée</h4>
+                    <p class="price-small">38,00 €</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Modal Zoom Image -->
+<div class="image-zoom-modal" id="imageZoomModal" style="display: none;">
+    <div class="zoom-overlay" onclick="closeImageZoom()"></div>
+    <div class="zoom-content">
+        <button class="zoom-close" onclick="closeImageZoom()">
+            <i class="fas fa-times"></i>
+        </button>
+        <img src="" alt="Zoom produit" id="zoomImage">
+        <div class="zoom-navigation">
+            <button class="zoom-prev" onclick="previousZoomImage()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="zoom-next" onclick="nextZoomImage()">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- CONTENU TEMPORAIRE -->
+    <main style="height: 100vh; padding: 40px; text-align: center; background: #f9f9f9;">
+        <h2>Prochaines sections à développer...</h2>
+        <p>Hero section créée ! Prochaine étape : Section des produits populaires</p>
+    </main>
+
+    <script src="script.js"></script>
+    <!-- FOOTER -->
+<footer class="footer">
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h3>Restez connecté à notre communauté</h3>
+                    <p>Recevez en exclusivité nos nouvelles créations et offres spéciales</p>
+                </div>
+                <div class="newsletter-form">
+                    <form class="newsletter-signup" onsubmit="subscribeNewsletter(event)">
+                        <input 
+                            type="email" 
+                            class="newsletter-input" 
+                            placeholder="Votre adresse email..."
+                            required
+                        >
+                        <button type="submit" class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            S'abonner
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Footer Content -->
+    <div class="footer-main">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Logo et description -->
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo">ChezBaba</a>
+                    <p class="footer-description">
+                        Votre destination pour des créations uniques et artisanales. 
+                        Nous connectons les créateurs passionnés avec les amateurs d'art et d'artisanat.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Pinterest">
+                            <i class="fab fa-pinterest"></i>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Liens rapides -->
+                <div class="footer-links">
+                    <h4 class="footer-title">Acheteur</h4>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Comment commander</a></li>
+                        <li><a href="#" class="footer-link">Guide des tailles</a></li>
+                        <li><a href="#" class="footer-link">Livraison et retours</a></li>
+                        <li><a href="#" class="footer-link">Service client</a></li>
+                        <li><a href="#" class="footer-link">Garantie qualité</a></li>
+                        <li><a href="#" class="footer-link">Programme fidélité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Vendeur -->
+                <div class="footer-links">
+                    <h4 class="footer-title">Vendeur</h4>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Vendre sur ChezBaba</a></li>
+                        <li><a href="#" class="footer-link">Frais et commissions</a></li>
+                        <li><a href="#" class="footer-link">Guide du vendeur</a></li>
+                        <li><a href="#" class="footer-link">Outils de vente</a></li>
+                        <li><a href="#" class="footer-link">Formation vendeur</a></li>
+                        <li><a href="#" class="footer-link">Forum communauté</a></li>
+                    </ul>
+                </div>
+
+                <!-- À propos -->
+                <div class="footer-links">
+                    <h4 class="footer-title">À propos</h4>
+                    <ul class="footer-list">
+                        <li><a href="#" class="footer-link">Notre histoire</a></li>
+                        <li><a href="#" class="footer-link">Impact social</a></li>
+                        <li><a href="#" class="footer-link">Développement durable</a></li>
+                        <li><a href="#" class="footer-link">Presse</a></li>
+                        <li><a href="#" class="footer-link">Carrières</a></li>
+                        <li><a href="#" class="footer-link">Investisseurs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact et aide -->
+                <div class="footer-contact">
+                    <h4 class="footer-title">Contactez-nous</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <p>123 Rue de l'Artisanat</p>
+                                <p>75001 Paris, France</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <p>+229 01 65 18 56 30</p>
+                                <p>Lun-Ven 9h-18h</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <p>contact@ChezBaba.fr</p>
+                                <p>Support 24h/7j</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="footer-bottom-content">
+                <div class="footer-legal">
+                    <p>&copy; 2025 ChezBaba . Tous droits réservés.</p>
+                    <div class="legal-links">
+                        <a href="#" class="legal-link">Conditions générales</a>
+                        <a href="#" class="legal-link">Politique de confidentialité</a>
+                        <a href="#" class="legal-link">Cookies</a>
+                        <a href="#" class="legal-link">Mentions légales</a>
+                    </div>
+                </div>
+                <div class="footer-payments">
+                    <p>Paiements sécurisés</p>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-cc-apple-pay"></i>
+                        <i class="fab fa-google-pay"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouton retour en haut -->
+    <button class="back-to-top" onclick="scrollToTop()" id="backToTopBtn">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+</footer>
+
+
+</body>
+</html>
